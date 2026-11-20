@@ -1,14 +1,10 @@
 <!DOCTYPE html>
 <?php
+require 'baza.php';
+
 $firma = 'Szprycha';
 $rok = date('Y');
-
-$cennik = [
-    ['nazwa' => 'Przegląd podstawowy', 'cena' => 120],
-    ['nazwa' => 'Wymiana dętki / opony', 'cena' => 40],
-    ['nazwa' => 'Kompleksowy serwis', 'cena' => 250],
-    ['nazwa' => 'Regulacja przerzutek / hamulców', 'cena' => 50],
-];
+$cennik = $pdo->query('SELECT nazwa, cena FROM uslugi ORDER BY id')->fetchAll();
 
 ?>
 <html lang="pl">
