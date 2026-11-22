@@ -4,7 +4,8 @@ require 'baza.php';
 $pdo->exec('CREATE TABLE IF NOT EXISTS uslugi (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nazwa TEXT NOT NULL,
-    cena INTEGER NOT NULL
+    cena INTEGER NOT NULL,
+    popularnosc INTEGER NOT NULL DEFAULT 10
 )');
 
 $pdo->exec('CREATE TABLE IF NOT EXISTS uzytkownicy (
@@ -15,17 +16,18 @@ $pdo->exec('CREATE TABLE IF NOT EXISTS uzytkownicy (
 
 $ileUslug = (int) $pdo->query('SELECT COUNT(*) FROM uslugi')->fetchColumn();
 if ($ileUslug === 0) {
-    $dodajUsluge = $pdo->prepare('INSERT INTO uslugi (nazwa, cena) VALUES (:nazwa, :cena)');
+    $dodajUsluge = $pdo->prepare('INSERT INTO uslugi (nazwa, cena, popularnosc) VALUES (:nazwa, :cena, :popularnosc)');
     $uslugiStartowe = [
-        ['nazwa' => 'Przegląd podstawowy', 'cena' => 120],
-        ['nazwa' => 'Wymiana dętki / opony', 'cena' => 40],
-        ['nazwa' => 'Kompleksowy serwis', 'cena' => 250],
-        ['nazwa' => 'Regulacja przerzutek / hamulców', 'cena' => 50],
+        ['nazwa' => 'Przegląd podstawowy', 'cena' => 120, 'popularnosc' => 45],
+        ['nazwa' => 'Wymiana dętki / opony', 'cena' => 40, 'popularnosc' => 30],
+        ['nazwa' => 'Kompleksowy serwis', 'cena' => 250, 'popularnosc' => 10],
+        ['nazwa' => 'Regulacja przerzutek / hamulców', 'cena' => 50, 'popularnosc' => 15],
     ];
     foreach ($uslugiStartowe as $u) {
         $dodajUsluge->execute([
             'nazwa' => $u['nazwa'],
             'cena' => $u['cena'],
+            'popularnosc' => $u['popularnosc'],
         ]);
     }
 }

@@ -13,7 +13,16 @@ function odpowiedz(int $kod, array $dane): void
 $metoda = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 if ($metoda === 'GET') {
-    $uslugi = $pdo->query('SELECT id, nazwa, cena FROM uslugi ORDER BY id')->fetchAll();
+    $max = $_GET['max'] ?? '';
+
+    if ($max !== '' && is_numeric($max)) {
+        $stmt = $pdo->prepare('SELECT id, nazwa, cena, popularnosc FROM uslugi WHERE cena <= :max ORDER BY id');
+        $stmt->execute(['max' => (int) $max]);
+        $uslugi = $stmt->fetchAll();
+    } else {
+        $uslugi = $pdo->query('SELECT id, nazwa, cena, popularnosc FROM uslugi ORDER BY id')->fetchAll();
+    }
+
     odpowiedz(200, $uslugi);
 }
 
