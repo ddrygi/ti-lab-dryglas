@@ -3,6 +3,18 @@
 require 'auth.php';
 require 'baza.php';
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['akcja'] ?? '') === 'usun') {
+    $id = (int) ($_POST['id'] ?? 0);
+
+    if ($id > 0) {
+        $stmt = $pdo->prepare('DELETE FROM uslugi WHERE id = :id');
+        $stmt->execute(['id' => $id]);
+    }
+
+    header('Location: admin.php');
+    exit;
+}
+
 $uslugi = $pdo->query(
     'SELECT id, nazwa, cena FROM uslugi ORDER BY id DESC'
 )->fetchAll();
